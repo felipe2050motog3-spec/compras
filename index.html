@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Compras</title>
+  <!-- Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-wrapper blue">
+      <a href="#!" class="brand-logo center">Lista de Compras</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row">
+      <!-- Formulário de Produto -->
+      <div class="col s12">
+        <div class="card">
+          <div class="card-content">
+            <span class="card-title">Adicionar Produto</span>
+            <div class="row">
+              <div class="input-field col s12 m4">
+                <input id="nome" type="text">
+                <label for="nome">Nome do Produto</label>
+              </div>
+              <div class="input-field col s6 m2">
+                <input id="quantidade" type="number" min="1" value="1">
+                <label for="quantidade">Quantidade</label>
+              </div>
+              <div class="input-field col s6 m3">
+                <input id="valor" type="number" min="0" step="0.01" value="0.00">
+                <label for="valor">Valor Unitário (R$)</label>
+              </div>
+              <div class="col s12 m3">
+                <a id="addProduto" class="btn waves-effect waves-light blue">Adicionar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Produtos -->
+      <div class="col s12">
+        <ul class="collection with-header" id="listaProdutos">
+          <li class="collection-header"><h5>Produtos</h5></li>
+        </ul>
+        <a id="apagarTodos" class="btn red waves-effect waves-light">Apagar Todos</a>
+        <a id="salvarLista" class="btn green waves-effect waves-light">Salvar Lista</a>
+        <a id="abrirListas" class="btn orange waves-effect waves-light">Abrir Listas Salvas</a>
+      </div>
+
+      <!-- Listas Salvas -->
+      <div class="col s12" id="listasSalvasContainer" style="margin-top: 20px; display:none;">
+        <ul class="collection with-header" id="listasSalvas">
+          <li class="collection-header"><h5>Listas Salvas</h5></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Registrar Service Worker -->
+  <script>
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log('Service Worker registrado'))
+      .catch(err => console.log('Erro SW: ', err));
+    }
+  </script>
+</body>
+</html>

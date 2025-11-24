@@ -1,0 +1,15 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  flex: 1 0 auto;
+  margin-top: 20px;
+}
+
+.collection-item .btn {
+  float: right;
+  margin-left: 10px;
+}
